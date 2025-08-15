@@ -104,7 +104,10 @@ return [
             explode(',', env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
+<<<<<<< HEAD
     
+=======
+>>>>>>> secondaire/marco
 
     /*
     |--------------------------------------------------------------------------
@@ -124,5 +127,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> secondaire/marco
 ];

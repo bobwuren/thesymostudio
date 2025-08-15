@@ -77,6 +77,7 @@ return [
         public_path('storage') => storage_path('app/public'),
     ],
 
+<<<<<<< HEAD
     'disks' => [
     'public' => [
         'driver' => 'local',
@@ -87,4 +88,6 @@ return [
     // ...
     ],
     
+=======
+>>>>>>> secondaire/marco
 ];

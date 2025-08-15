@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <x-guest-layout>
     <form method="POST" action="{{ route('register') }}">
         @csrf
@@ -50,3 +51,109 @@
         </div>
     </form>
 </x-guest-layout>
+=======
+@extends('layouts.app')
+
+@section('content')
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header text-center bg-primary text-white fs-4 fw-bold">
+                {{ __('Inscription') }}
+            </div>
+
+            <div class="card-body p-4">
+                <form method="POST" action="{{ route('register') }}" novalidate>
+                    @csrf
+
+                    {{-- Nom complet --}}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">{{ __('Nom complet') }}</label>
+                        <input
+                            id="name"
+                            type="text"
+                            class="form-control @error('name') is-invalid @enderror"
+                            name="name"
+                            value="{{ old('name') }}"
+                            required
+                            autocomplete="name"
+                            autofocus
+                            placeholder="Votre nom complet"
+                            aria-describedby="nameHelp"
+                        >
+                        <div id="nameHelp" class="form-text">Entrez votre nom complet.</div>
+                        @error('name')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    {{-- Email --}}
+                    <div class="mb-3">
+                        <label for="email" class="form-label">{{ __('Adresse email') }}</label>
+                        <input
+                            id="email"
+                            type="email"
+                            class="form-control @error('email') is-invalid @enderror"
+                            name="email"
+                            value="{{ old('email') }}"
+                            required
+                            autocomplete="email"
+                            placeholder="exemple@mail.com"
+                            aria-describedby="emailHelp"
+                        >
+                        <div id="emailHelp" class="form-text">Entrez une adresse email valide.</div>
+                        @error('email')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    {{-- Mot de passe --}}
+                    <div class="mb-3">
+                        <label for="password" class="form-label">{{ __('Mot de passe') }}</label>
+                        <input
+                            id="password"
+                            type="password"
+                            class="form-control @error('password') is-invalid @enderror"
+                            name="password"
+                            required
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                            aria-describedby="passwordHelp"
+                        >
+                        <div id="passwordHelp" class="form-text">Minimum 8 caractères.</div>
+                        @error('password')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    {{-- Confirmation mot de passe --}}
+                    <div class="mb-4">
+                        <label for="password-confirm" class="form-label">{{ __('Confirmer le mot de passe') }}</label>
+                        <input
+                            id="password-confirm"
+                            type="password"
+                            class="form-control"
+                            name="password_confirmation"
+                            required
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                        >
+                    </div>
+
+                    {{-- Bouton d’inscription --}}
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        style="transition: background-color 0.3s ease;"
+                        onmouseover="this.style.backgroundColor='#0b5ed7'"
+                        onmouseout="this.style.backgroundColor=''"
+                    >
+                        {{ __('S\'inscrire') }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+>>>>>>> secondaire/marco
